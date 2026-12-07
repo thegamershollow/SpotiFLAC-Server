@@ -5,7 +5,7 @@ services:
     container_name: spotiflac-server
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "5050:5000"
     volumes:
       - /srv/server/samba/music:/downloads
     environment:
