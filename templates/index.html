@@ -12,56 +12,128 @@
             --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
-        body { font-family: var(--font-family); background-color: var(--bg-body); color: var(--text-primary); display: flex; justify-content: center; padding: 50px 20px; margin: 0; line-height: 1.6; -webkit-font-smoothing: antialiased; position: relative; }
-        
-        /* Language Switcher */
-        .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; background: var(--bg-input); padding: 5px; border-radius: 20px; border: 1px solid var(--border-muted); }
-        .lang-btn { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 5px 10px; border-radius: 15px; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        body {
+            font-family: var(--font-family); background-color: var(--bg-body); color: var(--text-primary);
+            display: flex; justify-content: center; padding: 50px 20px; margin: 0; line-height: 1.6;
+            -webkit-font-smoothing: antialiased; position: relative;
+        }
+
+        .lang-switch {
+            position: absolute; top: 20px; right: 20px; display: flex; gap: 10px;
+            background: var(--bg-input); padding: 5px; border-radius: 20px; border: 1px solid var(--border-muted);
+        }
+        .lang-btn {
+            background: transparent; border: none; color: var(--text-secondary); cursor: pointer;
+            padding: 5px 10px; border-radius: 15px; font-size: 13px; font-weight: 600; transition: all 0.2s;
+        }
         .lang-btn.active { background: var(--primary-neon); color: #000; }
 
-        .container { background-color: var(--bg-container); width: 100%; max-width: 680px; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid var(--border-muted); margin-top: 20px;}
-        h2 { text-align: center; margin-top: 0; margin-bottom: 35px; font-size: 32px; font-weight: 800; letter-spacing: -1px; text-transform: lowercase; }
-        h2 span.spot { color: var(--text-primary); } h2 span.flac { color: var(--primary-neon); text-shadow: 0 0 10px rgba(29, 185, 84, 0.5); }
+        .container {
+            background-color: var(--bg-container); width: 100%; max-width: 680px; padding: 40px;
+            border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid var(--border-muted);
+            margin-top: 20px;
+        }
+        h2 {
+            text-align: center; margin-top: 0; margin-bottom: 35px; font-size: 32px; font-weight: 800;
+            letter-spacing: -1px; text-transform: lowercase;
+        }
+        h2 span.spot { color: var(--text-primary); }
+        h2 span.flac { color: var(--primary-neon); text-shadow: 0 0 10px rgba(29, 185, 84, 0.5); }
 
         form#mainForm { margin-bottom: 25px; }
-        .download-bar { display: flex; background-color: var(--bg-input); border-radius: 50px; padding: 4px; border: 1px solid transparent; transition: border-color 0.3s ease, background-color 0.3s ease; margin-bottom: 15px; }
+        .download-bar {
+            display: flex; background-color: var(--bg-input); border-radius: 50px; padding: 4px;
+            border: 1px solid transparent; transition: border-color 0.3s ease, background-color 0.3s ease;
+            margin-bottom: 15px;
+        }
         .download-bar:focus-within { border-color: var(--border-muted); background-color: var(--bg-input-focus); }
-        input[type="text"] { flex: 1; padding: 14px 25px; border-radius: 50px; border: none; background-color: transparent; color: var(--text-primary); font-size: 16px; outline: none; }
+        input[type="text"] {
+            flex: 1; padding: 14px 25px; border-radius: 50px; border: none; background-color: transparent;
+            color: var(--text-primary); font-size: 16px; outline: none;
+        }
         input[type="text"]::placeholder { color: var(--text-secondary); }
 
-        button.primary-btn { background-color: var(--primary-neon); color: #000000; font-weight: 700; border: none; padding: 14px 30px; border-radius: 50px; cursor: pointer; font-size: 15px; transition: background-color 0.2s ease, transform 0.1s ease; display: flex; align-items: center; gap: 8px; }
+        button.primary-btn {
+            background-color: var(--primary-neon); color: #000000; font-weight: 700; border: none;
+            padding: 14px 30px; border-radius: 50px; cursor: pointer; font-size: 15px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            display: flex; align-items: center; gap: 8px;
+        }
         button.primary-btn:hover:not(:disabled) { background-color: var(--primary-hover); }
         button.primary-btn:active:not(:disabled) { transform: scale(0.98); }
         button.primary-btn:disabled { background-color: #333333; color: #777777; cursor: not-allowed; }
 
-        details.settings-panel { background-color: var(--bg-input); border-radius: 12px; border: 1px solid var(--border-muted); overflow: hidden; transition: all 0.3s ease; }
-        details.settings-panel summary { padding: 14px 20px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-secondary); list-style: none; display: flex; align-items: center; gap: 8px; user-select: none; }
+        details.settings-panel {
+            background-color: var(--bg-input); border-radius: 12px; border: 1px solid var(--border-muted);
+            overflow: hidden; transition: all 0.3s ease;
+        }
+        details.settings-panel summary {
+            padding: 14px 20px; cursor: pointer; font-size: 14px; font-weight: 600;
+            color: var(--text-secondary); list-style: none; display: flex; align-items: center;
+            gap: 8px; user-select: none;
+        }
         details.settings-panel summary::-webkit-details-marker { display: none; }
         details.settings-panel summary:hover { color: var(--text-primary); background-color: var(--bg-input-focus); }
-        
-        .settings-content { padding: 0 20px 20px 20px; display: flex; flex-direction: column; gap: 15px; border-top: 1px solid var(--border-muted); margin-top: 5px; padding-top: 15px; }
+
+        .settings-content {
+            padding: 0 20px 20px 20px; display: flex; flex-direction: column; gap: 15px;
+            border-top: 1px solid var(--border-muted); margin-top: 5px; padding-top: 15px;
+        }
         .setting-group { display: flex; flex-direction: column; gap: 6px; }
         .setting-group label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
-        .setting-group select { background-color: #000000; color: var(--text-primary); border: 1px solid var(--border-muted); padding: 10px; border-radius: 8px; font-size: 14px; outline: none; cursor: pointer; }
+        .setting-group select {
+            background-color: #000000; color: var(--text-primary); border: 1px solid var(--border-muted);
+            padding: 10px; border-radius: 8px; font-size: 14px; outline: none; cursor: pointer;
+        }
         .setting-group select:focus { border-color: var(--primary-neon); }
         .setting-group select:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        #status-text { font-size: 15px; font-weight: 500; margin: 15px 0; min-height: 24px; display: flex; align-items: center; justify-content: center; text-align: center; }
-        #log-container { margin-top: 15px; background-color: #000000; color: var(--text-secondary); padding: 15px; border-radius: 10px; font-family: 'Consolas', monospace; font-size: 13px; display: none; max-height: 180px; overflow-y: auto; border: 1px solid var(--border-muted); }
+        .setting-group input[type="text"] {
+            box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid var(--border-muted);
+            border-radius: 8px; background-color: #000000; color: var(--text-primary); font-size: 14px;
+        }
+        .setting-group input[type="text"]:focus { border-color: var(--primary-neon); }
+        .template-help, #template-save-status { margin: 0; font-size: 12px; color: var(--text-secondary); }
+        #template-save-status.error { color: var(--danger-neon); }
+        #template-save-status.success { color: var(--primary-neon); }
 
-        .spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50%; border-top-color: currentColor; animation: spin 0.8s linear infinite; }
+        #status-text {
+            font-size: 15px; font-weight: 500; margin: 15px 0; min-height: 24px;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        #log-container {
+            margin-top: 15px; background-color: #000000; color: var(--text-secondary); padding: 15px;
+            border-radius: 10px; font-family: 'Consolas', monospace; font-size: 13px; display: none;
+            max-height: 180px; overflow-y: auto; border: 1px solid var(--border-muted);
+        }
+
+        .spinner {
+            width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%; border-top-color: currentColor; animation: spin 0.8s linear infinite;
+        }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
         .file-section { margin-top: 45px; padding-top: 30px; border-top: 1px solid var(--border-muted); }
         .file-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .file-header h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
-        
-        button.secondary-btn { background-color: transparent; color: var(--text-primary); border: 1px solid var(--text-secondary); padding: 8px 16px; border-radius: 50px; font-size: 14px; cursor: pointer; transition: border-color 0.2s ease, transform 0.1s ease; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+        button.secondary-btn {
+            background-color: transparent; color: var(--text-primary); border: 1px solid var(--text-secondary);
+            padding: 8px 16px; border-radius: 50px; font-size: 14px; cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.1s ease; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+        }
         button.secondary-btn:hover { border-color: var(--text-primary); }
         button.secondary-btn:active { transform: scale(0.98); }
 
-        #file-list { list-style-type: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto; }
-        #file-list li { padding: 14px 20px; border-radius: 10px; font-size: 15px; display: flex; align-items: center; color: var(--text-secondary); transition: background-color 0.2s ease; margin-bottom: 4px; }
+        #file-list {
+            list-style-type: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto;
+        }
+        #file-list li {
+            padding: 14px 20px; border-radius: 10px; font-size: 15px; display: flex;
+            align-items: center; color: var(--text-secondary); transition: background-color 0.2s ease;
+            margin-bottom: 4px; overflow-wrap: anywhere;
+        }
         #file-list li:hover { background-color: var(--bg-input); color: var(--text-primary); }
         #file-list li span.icon { margin-right: 15px; font-size: 18px; opacity: 0.7; color: var(--primary-neon); }
 
@@ -69,59 +141,92 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #404040; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #606060; }
+
+        @media (max-width: 600px) {
+            body { padding: 70px 12px 24px; }
+            .container { padding: 24px 16px; }
+            .download-bar { border-radius: 18px; flex-direction: column; gap: 4px; }
+            .download-bar input[type="text"] { min-width: 0; }
+            button.primary-btn { justify-content: center; }
+        }
     </style>
 </head>
 <body>
-
     <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLang('tr')">TR</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn active" onclick="setLang('tr', event)">TR</button>
+        <button type="button" class="lang-btn" onclick="setLang('en', event)">EN</button>
     </div>
 
     <div class="container">
         <h2><span class="spot">Spoti</span><span class="flac">FLAC</span></h2>
-        
+
         <form id="mainForm">
             <input type="hidden" name="lang" id="langInput" value="tr">
+
             <div class="download-bar">
-                <input type="text" name="url" id="urlInput" placeholder="Spotify Linkini Yapıştır (Albüm, Çalma Listesi...)" required autocomplete="off">
+                <input type="text" name="url" id="urlInput"
+                       placeholder="Spotify Linkini Yapıştır (Albüm, Çalma Listesi...)"
+                       required autocomplete="off">
                 <button type="submit" id="submitBtn" class="primary-btn">
                     <span id="btnDownloadText">İndir</span>
                 </button>
             </div>
 
             <details class="settings-panel">
-                <summary><span style="font-size: 16px;">⚙️</span> <span id="settingsTitle">İndirme Ayarları</span></summary>
+                <summary>
+                    <span style="font-size: 16px;">⚙️</span>
+                    <span id="settingsTitle">İndirme Ayarları</span>
+                </summary>
+
                 <div class="settings-content">
                     <div class="setting-group">
-                        <label id="lblSource">Kaynak Servis (Müziğin Çekileceği Platform)</label>
-                        <select name="service">
+                        <label id="lblSource" for="serviceSelect">Kaynak Servis (Müziğin Çekileceği Platform)</label>
+                        <select name="service" id="serviceSelect">
                             <option value="tidal" id="optTidal">Tidal (Varsayılan - Yüksek Başarı)</option>
                             <option value="qobuz" id="optQobuz">Qobuz (Odyofil Tercihi)</option>
                             <option value="deezer">Deezer</option>
                             <option value="amazon">Amazon Music</option>
                         </select>
                     </div>
-                    
+
                     <div class="setting-group">
-                        <label id="lblFolder">Klasör Düzeni</label>
-                        <select name="folder_structure">
+                        <label id="lblFolder" for="folderSelect">Klasör Düzeni</label>
+                        <select name="folder_structure" id="folderSelect">
                             <option value="artist_album" id="optArtistAlbum">Sanatçı / Albüm / Şarkılar (Önerilen)</option>
                             <option value="artist" id="optArtist">Sanatçı / Şarkılar</option>
                             <option value="flat" id="optFlat">Tümünü İndirilenlere At (Düz)</option>
+                            <option value="custom" id="optCustomTemplate">Özel şablon</option>
                         </select>
                     </div>
 
                     <div class="setting-group">
-                        <label id="lblQuality">Ses Kalitesi</label>
-                        <select disabled>
+                        <label id="lblTemplate" for="custom_template">İndirme yolu şablonu</label>
+                        <input
+                            type="text"
+                            id="custom_template"
+                            name="custom_template"
+                            maxlength="300"
+                            value="{{ custom_template | default('{album_artist}/{year} - {album}/{track}. {title}') }}"
+                            placeholder="{album_artist}/{year} - {album}/{track}. {title}"
+                            autocomplete="off"
+                        >
+                        <p id="templateHelp" class="template-help">
+                            Alanlar: {album_artist}, {artist}, {year}, {album}, {track}, {title}. Şablonu kullanmak için “Özel şablon”u seçin.
+                        </p>
+                        <button type="button" id="save-template" class="secondary-btn">Şablonu kaydet</button>
+                        <p id="template-save-status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="setting-group">
+                        <label id="lblQuality" for="qualitySelect">Ses Kalitesi</label>
+                        <select id="qualitySelect" disabled>
                             <option id="optQuality">Hi-Res Lossless FLAC (Sabit Format)</option>
                         </select>
                     </div>
                 </div>
             </details>
         </form>
-        
+
         <div id="status-text" style="color: var(--text-secondary);"></div>
         <div id="log-container"></div>
 
@@ -139,9 +244,8 @@
     </div>
 
     <script>
-        // Dil Sözlüğü
         const i18n = {
-            'tr': {
+            tr: {
                 urlPlaceholder: "Spotify Linkini Yapıştır (Albüm, Çalma Listesi...)",
                 btnDownload: "İndir",
                 settingsTitle: "İndirme Ayarları",
@@ -152,6 +256,12 @@
                 optArtistAlbum: "Sanatçı / Albüm / Şarkılar (Önerilen)",
                 optArtist: "Sanatçı / Şarkılar",
                 optFlat: "Tümünü İndirilenlere At (Düz)",
+                optCustomTemplate: "Özel şablon",
+                lblTemplate: "İndirme yolu şablonu",
+                templateHelp: "Alanlar: {album_artist}, {artist}, {year}, {album}, {track}, {title}. Şablonu kullanmak için “Özel şablon”u seçin.",
+                saveTemplate: "Şablonu kaydet",
+                savingTemplate: "Kaydediliyor...",
+                templateSaved: "Şablon kaydedildi.",
                 lblQuality: "Ses Kalitesi",
                 optQuality: "Hi-Res Lossless FLAC (Sabit Format)",
                 libTitle: "Kütüphane",
@@ -163,7 +273,7 @@
                 sending: "İndirme emri sunucuya iletiliyor...",
                 connError: "Bağlantı hatası!"
             },
-            'en': {
+            en: {
                 urlPlaceholder: "Paste Spotify Link (Album, Playlist...)",
                 btnDownload: "Download",
                 settingsTitle: "Download Settings",
@@ -174,6 +284,12 @@
                 optArtistAlbum: "Artist / Album / Tracks (Recommended)",
                 optArtist: "Artist / Tracks",
                 optFlat: "Dump all into Downloads (Flat)",
+                optCustomTemplate: "Custom template",
+                lblTemplate: "Download path template",
+                templateHelp: "Fields: {album_artist}, {artist}, {year}, {album}, {track}, {title}. Select “Custom template” to use it.",
+                saveTemplate: "Save template",
+                savingTemplate: "Saving...",
+                templateSaved: "Template saved.",
                 lblQuality: "Audio Quality",
                 optQuality: "Hi-Res Lossless FLAC (Fixed Format)",
                 libTitle: "Library",
@@ -187,94 +303,140 @@
             }
         };
 
-        let currentLang = 'tr';
+        let currentLang = "tr";
 
-        function setLang(lang) {
+        function setLang(lang, clickEvent) {
             currentLang = lang;
-            document.getElementById('langInput').value = lang;
-            
-            // Butonları güncelle
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.getElementById("langInput").value = lang;
 
-            // Metinleri güncelle
-            document.getElementById('urlInput').placeholder = i18n[lang].urlPlaceholder;
-            
-            // Sadece buton aktifken metni değiştir (yükleniyor durumu bozulmasın diye)
-            if(!document.getElementById('submitBtn').disabled) {
-                document.getElementById('btnDownloadText').innerText = i18n[lang].btnDownload;
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+            if (clickEvent && clickEvent.currentTarget) {
+                clickEvent.currentTarget.classList.add("active");
             }
-            
-            document.getElementById('settingsTitle').innerText = i18n[lang].settingsTitle;
-            document.getElementById('lblSource').innerText = i18n[lang].lblSource;
-            document.getElementById('optTidal').innerText = i18n[lang].optTidal;
-            document.getElementById('optQobuz').innerText = i18n[lang].optQobuz;
-            document.getElementById('lblFolder').innerText = i18n[lang].lblFolder;
-            document.getElementById('optArtistAlbum').innerText = i18n[lang].optArtistAlbum;
-            document.getElementById('optArtist').innerText = i18n[lang].optArtist;
-            document.getElementById('optFlat').innerText = i18n[lang].optFlat;
-            document.getElementById('lblQuality').innerText = i18n[lang].lblQuality;
-            document.getElementById('optQuality').innerText = i18n[lang].optQuality;
-            document.getElementById('libTitle').innerText = i18n[lang].libTitle;
-            document.getElementById('btnRefreshText').innerText = i18n[lang].btnRefresh;
-            
-            // Eğer liste yükleniyorsa veya boşsa içindeki statik metni de çevir
-            document.querySelectorAll('.loading-text').forEach(el => el.innerText = i18n[lang].loading);
-            document.querySelectorAll('.empty-text').forEach(el => el.innerText = i18n[lang].noFiles);
-            document.querySelectorAll('.error-text').forEach(el => el.innerText = i18n[lang].filesError);
+
+            const text = i18n[lang];
+            document.getElementById("urlInput").placeholder = text.urlPlaceholder;
+
+            if (!document.getElementById("submitBtn").disabled) {
+                document.getElementById("btnDownloadText").innerText = text.btnDownload;
+            }
+
+            document.getElementById("settingsTitle").innerText = text.settingsTitle;
+            document.getElementById("lblSource").innerText = text.lblSource;
+            document.getElementById("optTidal").innerText = text.optTidal;
+            document.getElementById("optQobuz").innerText = text.optQobuz;
+            document.getElementById("lblFolder").innerText = text.lblFolder;
+            document.getElementById("optArtistAlbum").innerText = text.optArtistAlbum;
+            document.getElementById("optArtist").innerText = text.optArtist;
+            document.getElementById("optFlat").innerText = text.optFlat;
+            document.getElementById("optCustomTemplate").innerText = text.optCustomTemplate;
+            document.getElementById("lblTemplate").innerText = text.lblTemplate;
+            document.getElementById("templateHelp").innerText = text.templateHelp;
+            document.getElementById("save-template").innerText = text.saveTemplate;
+            document.getElementById("lblQuality").innerText = text.lblQuality;
+            document.getElementById("optQuality").innerText = text.optQuality;
+            document.getElementById("libTitle").innerText = text.libTitle;
+            document.getElementById("btnRefreshText").innerText = text.btnRefresh;
+
+            document.querySelectorAll(".loading-text").forEach(el => el.innerText = text.loading);
+            document.querySelectorAll(".empty-text").forEach(el => el.innerText = text.noFiles);
+            document.querySelectorAll(".error-text").forEach(el => el.innerText = text.filesError);
         }
 
-        async function loadFiles() {
-            const fileList = document.getElementById('file-list');
-            fileList.innerHTML = `<li><span class="icon">⏳</span> <span class="loading-text">${i18n[currentLang].loading}</span></li>`;
+        async function saveTemplate() {
+            const button = document.getElementById("save-template");
+            const status = document.getElementById("template-save-status");
+            const form = new URLSearchParams();
+            form.set("custom_template", document.getElementById("custom_template").value);
+
+            button.disabled = true;
+            button.innerText = i18n[currentLang].savingTemplate;
+            status.className = "";
+            status.innerText = "";
+
             try {
-                const res = await fetch('/files');
-                const data = await res.json();
-                
-                fileList.innerHTML = '';
+                const response = await fetch("/settings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: form
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Could not save template.");
+                }
+
+                status.className = "success";
+                status.innerText = i18n[currentLang].templateSaved;
+            } catch (error) {
+                status.className = "error";
+                status.innerText = error.message || i18n[currentLang].connError;
+            } finally {
+                button.disabled = false;
+                button.innerText = i18n[currentLang].saveTemplate;
+            }
+        }
+
+        document.getElementById("save-template").addEventListener("click", saveTemplate);
+
+        async function loadFiles() {
+            const fileList = document.getElementById("file-list");
+            fileList.innerHTML = `<li><span class="icon">⏳</span><span class="loading-text">${i18n[currentLang].loading}</span></li>`;
+
+            try {
+                const response = await fetch("/files");
+                const data = await response.json();
+
+                fileList.innerHTML = "";
+
                 if (data.files && data.files.length > 0) {
                     data.files.forEach(file => {
-                        const li = document.createElement('li');
-                        li.innerHTML = `<span class="icon">🎵</span> ${file}`;
+                        const li = document.createElement("li");
+                        const icon = document.createElement("span");
+                        icon.className = "icon";
+                        icon.textContent = "🎵";
+                        li.appendChild(icon);
+                        li.appendChild(document.createTextNode(file));
                         fileList.appendChild(li);
                     });
                 } else {
-                    fileList.innerHTML = `<li><span class="icon">📂</span> <span class="empty-text">${i18n[currentLang].noFiles}</span></li>`;
+                    fileList.innerHTML = `<li><span class="icon">📂</span><span class="empty-text">${i18n[currentLang].noFiles}</span></li>`;
                 }
             } catch (error) {
-                fileList.innerHTML = `<li style="color: var(--danger-neon);"><span class="icon">❌</span> <span class="error-text">${i18n[currentLang].filesError}</span></li>`;
+                fileList.innerHTML = `<li style="color: var(--danger-neon);"><span class="icon">❌</span><span class="error-text">${i18n[currentLang].filesError}</span></li>`;
             }
         }
 
         window.onload = loadFiles;
 
-        document.getElementById('mainForm').onsubmit = async (e) => {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const statusText = document.getElementById('status-text');
-            const logContainer = document.getElementById('log-container');
-            
+        document.getElementById("mainForm").onsubmit = async (event) => {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const statusText = document.getElementById("status-text");
+            const logContainer = document.getElementById("log-container");
+
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<div class="spinner"></div><span>${i18n[currentLang].starting}</span>`;
-            
+
             statusText.style.color = "var(--text-primary)";
-            statusText.innerHTML = i18n[currentLang].sending;
-            logContainer.style.display = 'none';
-            logContainer.innerText = '';
-            
-            const formData = new FormData(e.target);
-            
+            statusText.innerText = i18n[currentLang].sending;
+            logContainer.style.display = "none";
+            logContainer.innerText = "";
+
+            const formData = new FormData(event.target);
+
             try {
-                const response = await fetch('/download', { method: 'POST', body: formData });
+                const response = await fetch("/download", { method: "POST", body: formData });
                 const data = await response.json();
-                
-                if (data.status === 'started' && data.task_id) {
+
+                if (data.status === "started" && data.task_id) {
                     checkStatus(data.task_id, submitBtn, statusText, logContainer);
                 } else {
                     resetButton(submitBtn);
                     statusText.style.color = "var(--danger-neon)";
-                    statusText.innerText = (currentLang === 'tr' ? "Hata: " : "Error: ") + data.message;
+                    statusText.innerText =
+                        (currentLang === "tr" ? "Hata: " : "Error: ") + data.message;
                 }
             } catch (error) {
                 resetButton(submitBtn);
@@ -282,43 +444,44 @@
                 statusText.innerText = i18n[currentLang].connError;
             }
         };
-        
-        function resetButton(btn) {
-            btn.disabled = false;
-            btn.innerHTML = `<span id="btnDownloadText">${i18n[currentLang].btnDownload}</span>`;
+
+        function resetButton(button) {
+            button.disabled = false;
+            button.innerHTML = `<span id="btnDownloadText">${i18n[currentLang].btnDownload}</span>`;
         }
 
-        function checkStatus(taskId, btn, statusText, logContainer) {
+        function checkStatus(taskId, button, statusText, logContainer) {
             const interval = setInterval(async () => {
                 try {
-                    // Dil parametresini de arka uca gönderiyoruz
-                    const res = await fetch(`/status/${taskId}?lang=${currentLang}`);
-                    const statusData = await res.json();
-                    
-                    if (statusData.status === 'completed' || statusData.status === 'error') {
+                    const response = await fetch(`/status/${taskId}?lang=${currentLang}`);
+                    const statusData = await response.json();
+
+                    if (statusData.status === "completed" || statusData.status === "error") {
                         clearInterval(interval);
-                        resetButton(btn);
-                        
-                        if (statusData.status === 'completed') {
+                        resetButton(button);
+
+                        if (statusData.status === "completed") {
                             statusText.style.color = "var(--primary-neon)";
-                            statusText.innerText = '✅ ' + statusData.message;
-                            loadFiles(); 
-                            document.querySelector('input[name="url"]').value = ''; 
+                            statusText.innerText = "✅ " + statusData.message;
+                            loadFiles();
+                            document.querySelector('input[name="url"]').value = "";
                         } else {
                             statusText.style.color = "var(--danger-neon)";
-                            statusText.innerText = '❌ ' + (currentLang === 'tr' ? "Hata: " : "Error: ") + statusData.message;
+                            statusText.innerText =
+                                "❌ " + (currentLang === "tr" ? "Hata: " : "Error: ") + statusData.message;
                         }
-                        
+
                         if (statusData.log) {
-                            logContainer.style.display = 'block';
+                            logContainer.style.display = "block";
                             logContainer.innerText = statusData.log;
                         }
                     } else {
                         statusText.style.color = "var(--text-secondary)";
-                        statusText.innerHTML = `<span class="spinner" style="color: var(--text-secondary); margin-right: 10px;"></span> ${statusData.message}`;
+                        statusText.innerHTML =
+                            `<span class="spinner" style="color: var(--text-secondary); margin-right: 10px;"></span> ${statusData.message}`;
                     }
                 } catch (error) {
-                    console.error("Durum kontrolü başarısız:", error);
+                    console.error("Status check failed:", error);
                 }
             }, 3000);
         }
