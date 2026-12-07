@@ -2,7 +2,6 @@ services:
   spotiflac:
     build: .  # <--- EKSİK OLAN SİHİRLİ SATIR BURASI (Noktayı unutma)
     image: spotiflac-server:latest
-    user: 1000:1000
     container_name: spotiflac-server
     restart: unless-stopped
     ports:
