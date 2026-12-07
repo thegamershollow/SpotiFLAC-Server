@@ -2,6 +2,7 @@ services:
   spotiflac:
     build: .  # <--- EKSİK OLAN SİHİRLİ SATIR BURASI (Noktayı unutma)
     image: spotiflac-server:latest
+    user: 1000:1000
     container_name: spotiflac-server
     restart: unless-stopped
     ports:
@@ -9,6 +10,4 @@ services:
     volumes:
       - /srv/server/samba/music:/downloads
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=Atlantic/Reykjavik
